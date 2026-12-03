@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>secondform. · phone preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#EAE5D9;font-family:Manrope,system-ui,sans-serif;color:#243C32;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.bar{position:fixed;top:16px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.bar button{font:700 13px Manrope,system-ui;border:1.5px solid #243C32;background:transparent;color:#243C32;padding:8px 16px;border-radius:999px;cursor:pointer}
+.bar button.on{background:#243C32;color:#EAE5D9}
+.stage{transform-origin:center center;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;width:414px;height:868px;background:#222522;border-radius:64px;padding:12px;box-shadow:0 40px 80px -20px rgba(36,60,50,.45),0 0 0 2px #3a3f3b inset}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;background:#222522;border-radius:2px}
+.phone::before{left:-4px;top:150px;height:60px;box-shadow:0 80px 0 #222522}
+.phone::after{right:-4px;top:200px;height:96px}
+.screen{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#fff}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:20px;z-index:3;pointer-events:none}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;background:#222522;opacity:.55;border-radius:3px;z-index:3;pointer-events:none}
+iframe{border:0;width:100%;height:100%;display:block;background:#EAE5D9}
+.desk .phone{width:1280px;height:820px;border-radius:22px;padding:10px;background:#222522}
+.desk .phone::before,.desk .phone::after,.desk .island,.desk .home{display:none}
+.desk .screen{width:1260px;height:800px;border-radius:14px}
+</style>
+</head>
+<body>
+<div class="bar"><button id="bp" class="on">Phone</button><button id="bd">Desktop</button></div>
+<div class="stage" id="stage"><div class="phone"><div class="island"></div><div class="screen"><iframe id="f" src="StudioLoop.html" title="secondform. prototype"></iframe></div><div class="home"></div></div></div>
+<script>
+const st=document.getElementById('stage'),bp=document.getElementById('bp'),bd=document.getElementById('bd');
+function fit(){const d=document.body.classList.contains('desk');const w=d?1280:414,h=d?820:868;const k=Math.min((innerHeight-90)/h,(innerWidth-40)/w,1);st.style.transform='scale('+k+')';st.style.width=w+'px';st.style.height=h+'px';st.style.marginTop='30px'}
+function mode(d){document.body.classList.toggle('desk',d);bp.classList.toggle('on',!d);bd.classList.toggle('on',d);fit()}
+bp.onclick=()=>mode(false);bd.onclick=()=>mode(true);addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
